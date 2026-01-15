@@ -1,0 +1,46 @@
+prediction_models:
+  elastic:
+    type: "neural_network"
+    hidden_layers: [200, 150, 100, 50]
+    activation: "relu"
+    learning_rate: 0.002
+    max_epochs: 2000
+    batch_size: 64
+    early_stopping: true
+    validation_fraction: 0.15
+    alpha: 0.0005
+  
+  inelastic:
+    type: "neural_network"
+    hidden_layers: [200, 100, 50]
+    activation: "relu"
+    learning_rate: 0.001
+    max_epochs: 500
+
+optimization:
+  method: "nsga2"
+  population_size: 100
+  max_generations: 50
+  objectives:
+    - "maximize_load_capacity"
+    - "minimize_weight"
+    - "minimize_cost"
+
+reinforcement_learning:
+  algorithm: "PPO"
+  learning_rate: 3e-4
+  n_steps: 2048
+  batch_size: 64
+  total_timesteps: 100000
+
+image_generation:
+  model: "FLUX.1-dev"
+  image_size: [1024, 768]
+  inference_steps: 20
+  guidance_scale: 7.5
+
+memory_management:
+  episodic_memory_size: 1000
+  semantic_memory_size: 500
+  procedural_memory_size: 100
+  importance_threshold: 0.5
